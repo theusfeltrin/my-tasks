@@ -1,0 +1,121 @@
+{
+  "name": "my-todo-list",
+  "displayName": "My Todo List",
+  "description": "Lista de tarefas pessoal integrada ao VS Code",
+  "version": "2.0.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "todo-sidebar",
+          "title": "Minhas Tasks",
+          "icon": "$(checklist)"
+        }
+      ]
+    },
+    "views": {
+      "todo-sidebar": [
+        {
+          "id": "todoList",
+          "name": "Todo List",
+          "icon": "$(checklist)",
+          "contextualTitle": "Minhas Tasks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "todo.addItem",
+        "title": "Adicionar Task",
+        "icon": "$(add)"
+      },
+      {
+        "command": "todo.deleteItem",
+        "title": "Deletar Task",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "todo.toggleItem",
+        "title": "Marcar como concluída",
+        "icon": "$(check)"
+      },
+      {
+        "command": "todo.editItem",
+        "title": "Editar Task",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "todo.clearCompleted",
+        "title": "Limpar Concluídas",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "todo.addCategory",
+        "title": "Adicionar Categoria",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "todo.editCategory",
+        "title": "Renomear Categoria",
+        "icon": "$(edit)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "todo.addItem",
+          "when": "view == todoList",
+          "group": "navigation@1"
+        },
+        {
+          "command": "todo.addCategory",
+          "when": "view == todoList",
+          "group": "navigation@2"
+        },
+        {
+          "command": "todo.clearCompleted",
+          "when": "view == todoList",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "todo.toggleItem",
+          "when": "view == todoList && viewItem == todoItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "todo.editItem",
+          "when": "view == todoList && viewItem == todoItem",
+          "group": "inline@2"
+        },
+        {
+          "command": "todo.deleteItem",
+          "when": "view == todoList && (viewItem == todoItem || viewItem == category)",
+          "group": "inline@3"
+        },
+        {
+          "command": "todo.editCategory",
+          "when": "view == todoList && viewItem == category",
+          "group": "inline@1"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
