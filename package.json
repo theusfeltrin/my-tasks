@@ -1,12 +1,37 @@
 {
   "name": "my-todo-list",
   "displayName": "My Todo List",
-  "description": "Lista de tarefas pessoal integrada ao VS Code",
+  "description": "Lista de tarefas pessoal integrada à sidebar do VS Code, com categorias, prioridades e anotações.",
   "version": "2.0.0",
+  "publisher": "theusfeltrin",
+  "author": {
+    "name": "Theus Feltrin"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theusfeltrin/my-tasks"
+  },
+  "homepage": "https://github.com/theusfeltrin/my-tasks#readme",
+  "bugs": {
+    "url": "https://github.com/theusfeltrin/my-tasks/issues"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "keywords": [
+    "todo",
+    "tasks",
+    "productivity",
+    "sidebar",
+    "checklist"
+  ],
+  "categories": ["Other"],
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["Other"],
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {

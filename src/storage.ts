@@ -12,7 +12,7 @@ export class StorageService {
   // Migrate old data that may not have the notes field
   private migrate(): void {
     const todos = this.context.globalState.get<TodoData[]>(TODO_KEY, []);
-    const migrated = todos.map(t => ({ notes: '', ...t }));
+    const migrated = todos.map(t => ({ ...t, notes: t.notes ?? '' }));
     this.context.globalState.update(TODO_KEY, migrated);
   }
 
